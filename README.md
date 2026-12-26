@@ -6,6 +6,10 @@
 
 ### [▶ 在线玩：hyj-hello.github.io/you-say-i-guess-2027](https://hyj-hello.github.io/you-say-i-guess-2027/)
 
+也可以在 [HYJ Space 首页](https://hyj-hello.github.io/) 点击绿色入口按钮「打开「你说我猜」」进入。
+
+![主站入口按钮](预览/11-主站入口按钮.png)
+
 ![游戏界面一览](预览/游戏界面一览.png)
 
 ## 玩法
