@@ -4,9 +4,9 @@
 
 一个为高一元旦联欢准备的课堂大屏互动小游戏：**红、黄、白**主色，新中式剪纸 × 现代丝网印的插画海报风格。单文件、零依赖、离线可玩。
 
-### [▶ 在线玩：hyj-hello.github.io/you-say-i-guess-2027](https://hyj-hello.github.io/you-say-i-guess-2027/)
+### [▶ 在线玩：hyj-hello.github.io/you-say-i-guess-2027](https://hyj.dpdns.org/you-say-i-guess-2027/)
 
-也可以在 [HYJ Space 首页](https://hyj-hello.github.io/) 点击绿色入口按钮「打开「你说我猜」」进入。
+也可以在 [HYJ Space 首页](https://hyj.dpdns.org/) 点击绿色入口按钮「打开「你说我猜」」进入。
 
 ![主站入口按钮](预览/11-主站入口按钮.png)
 
