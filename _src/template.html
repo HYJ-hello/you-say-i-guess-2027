@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="theme-color" content="#A5191E">
+<meta name="description" content="2027 元旦 · 你说我猜：常规模式看图猜词，特别篇竞猜高一上化学化合物。">
+<title>你说我猜 · 2027 元旦特别企划</title>
+<script>
+/* ES5 feature detection: touch screens (Seewo whiteboards / tablets) and legacy IE notice. */
+(function () {
+  var d = document.documentElement;
+  var ua = navigator.userAgent || '';
+  if (('ontouchstart' in window) || (navigator.maxTouchPoints && navigator.maxTouchPoints > 0)) {
+    d.className += ' has-touch';
+  }
+  if (document.documentMode || /MSIE|Trident/i.test(ua)) {
+    d.className += ' legacy-ie';
+  }
+  if (window.innerWidth >= 2100) {
+    var stageScale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    d.className += ' is-big-stage';
+    if (d.style && d.style.setProperty) d.style.setProperty('--stage-scale', String(stageScale));
+  }
+  document.addEventListener('contextmenu', function (e) {
+    var t = e.target;
+    while (t && t !== document) {
+      if (t.nodeType === 1 && (t.tagName === 'BUTTON' || (t.className && /mode-card|stage|word|ticket|card-actions/.test(t.className)))) {
+        e.preventDefault();
+        return;
+      }
+      t = t.parentNode;
+    }
+  }, false);
+})();
+</script>
+<style>
+/*__FONTS__*/
+/*__STYLES__*/
+</style>
+</head>
+<body>
+<a class="skip-link" href="#screen-home">跳到主要内容</a>
+
+<svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5L20 6.5"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.5v5h3.2l4.8 4V5.5l-4.8 4H4Z"/><path d="M15.4 9a4.5 4.5 0 0 1 0 6M18.1 6.4a8.2 8.2 0 0 1 0 11.2"/></symbol>
+  <symbol id="i-volume-off" viewBox="0 0 24 24"><path d="M4 9.5v5h3.2l4.8 4V5.5l-4.8 4H4Z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8.5 3.5h-5v5M15.5 3.5h5v5M20.5 15.5v5h-5M3.5 15.5v5h5"/></symbol>
+  <symbol id="i-shrink" viewBox="0 0 24 24"><path d="M3.5 8.5h5v-5M20.5 8.5h-5v-5M15.5 20.5v-5h5M8.5 20.5v-5h-5"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.2 9.1a2.9 2.9 0 1 1 5.1 1.9c-.9.75-2.3 1.3-2.3 3"/><path d="M12 17.6h.01"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1.3C12.78 8.3 15.7 11.22 22.7 12 15.7 12.78 12.78 15.7 12 22.7 11.22 15.7 8.3 12.78 1.3 12 8.3 11.22 11.22 8.3 12 1.3Z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="m12 2.2 2.9 6.32 6.9.78-5.12 4.68 1.4 6.8L12 17.33l-6.08 3.45 1.4-6.8L2.2 9.3l6.9-.78L12 2.2Z"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M8.5 3h7M10 3v6.2l-5.5 9.3A1.8 1.8 0 0 0 6 21h12a1.8 1.8 0 0 0 1.5-2.5L14 9.2V3"/><path d="M7.2 15h9.6"/><circle cx="10.5" cy="17.4" r=".7" fill="currentColor" stroke="none"/><circle cx="14.2" cy="12.8" r=".7" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5h11a2 2 0 0 1 2 2v5.3a2 2 0 0 1-2 2H9.4l-4 3v-3H4a2 2 0 0 1-2-2V7.5a2 2 0 0 1 2-2Z"/><path d="M17 9.8h2.8a2 2 0 0 1 2 2v4.6a2 2 0 0 1-2 2h-.9v2.6l-3.3-2.6H12"/></symbol>
+  <symbol id="i-restart" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3 8.5"/><path d="M3 3.8v4.8h4.8"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11.2 9-7.7 9 7.7"/><path d="M5.5 9.8v9.7h13V9.8M9.7 19.5v-5.8h4.6v5.8"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M8 5.4c0-1 1.1-1.6 1.9-1.1l9.6 6.3c.8.5.8 1.6 0 2.2L9.9 19c-.8.5-1.9-.1-1.9-1.1V5.4Z"/></symbol>
+  <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></symbol>
+</svg>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<div class="legacy-notice" role="alert">
+  <div class="legacy-notice__panel">
+    <span class="legacy-notice__kicker">COMPATIBILITY NOTE</span>
+    <h2>请换一个现代浏览器打开</h2>
+    <p>这个游戏需要支持现代 CSS 与 JavaScript 的浏览器。推荐在 Windows 7 / 10 / 11 上使用 <b>Chrome 86 及以上</b>（Windows 7 推荐 Chrome 109）、<b>Microsoft Edge</b>，或 360 / 搜狗浏览器的“极速模式”。</p>
+    <p>如果你正在使用 IE 或兼容模式，请复制本文件路径，到 Chrome 或 Edge 中打开。</p>
+  </div>
+</div>
+
+<div id="app">
+  <!-- ============ 首页 ============ -->
+  <section class="screen screen--home is-active" id="screen-home" data-screen="home" aria-labelledby="home-title">
+    <div class="home-scene" aria-hidden="true">
+      <div class="scene-glow"></div>
+      <div class="home-sun"></div>
+      <div class="home-sun-ring home-sun-ring--1"></div>
+      <div class="home-sun-ring home-sun-ring--2"></div>
+      <div class="home-grid"></div>
+      <div class="home-arc home-arc--top"></div>
+      <div class="home-arc home-arc--bottom"></div>
+      <span class="float-star float-star--1"><svg class="icon"><use href="#i-spark"/></svg></span>
+      <span class="float-star float-star--2"><svg class="icon"><use href="#i-spark"/></svg></span>
+      <span class="float-star float-star--3"><svg class="icon"><use href="#i-spark"/></svg></span>
+      <span class="float-star float-star--4"><svg class="icon"><use href="#i-spark"/></svg></span>
+      <span class="float-ring float-ring--1"></span>
+      <span class="float-ring float-ring--2"></span>
+      <span class="confetti-bit confetti-bit--1"></span>
+      <span class="confetti-bit confetti-bit--2"></span>
+      <span class="confetti-bit confetti-bit--3"></span>
+      <span class="confetti-bit confetti-bit--4"></span>
+      <span class="confetti-bit confetti-bit--5"></span>
+      <span class="confetti-bit confetti-bit--6"></span>
+      <div class="home-vertical">YOU SAY · I GUESS · 2027</div>
+    </div>
+
+    <header class="topbar topbar--home">
+      <div class="brand brand--home">
+        <span class="brand-seal" aria-hidden="true">猜</span>
+        <span class="brand-name">你说我猜</span>
+        <span class="brand-year">2027</span>
+      </div>
+      <div class="top-actions">
+        <button class="text-btn text-btn--light" type="button" data-action="help">
+          <svg class="icon icon--sm"><use href="#i-help"/></svg><span>玩法说明</span>
+        </button>
+        <span class="top-divider" aria-hidden="true"></span>
+        <button class="icon-btn icon-btn--light" type="button" data-action="sound" aria-label="关闭音效" aria-pressed="true" title="音效开关 (M)">
+          <svg class="icon icon--sound-on"><use href="#i-volume"/></svg><svg class="icon icon--sound-off"><use href="#i-volume-off"/></svg>
+        </button>
+        <button class="icon-btn icon-btn--light" type="button" data-action="fullscreen" aria-label="进入全屏" title="全屏 (F)">
+          <svg class="icon icon--full-on"><use href="#i-expand"/></svg><svg class="icon icon--full-off"><use href="#i-shrink"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="home-main">
+      <section class="hero">
+        <div class="hero-eyebrow">
+          <span class="eyebrow-bar"></span>
+          <span>2027 · NEW YEAR'S DAY</span>
+          <span class="eyebrow-slash">/</span>
+          <span>高一元旦联欢特别企划</span>
+        </div>
+
+        <div class="hero-title-zone">
+          <span class="hero-script" aria-hidden="true">新岁有「化」说</span>
+          <h1 class="hero-title" id="home-title" aria-label="你说我猜">
+            <span class="hero-row"><span class="hero-char">你</span><span class="hero-char">说</span><svg class="hero-stroke" viewBox="0 0 210 27" aria-hidden="true"><path d="M4 19C55 5 132 5 205 13" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M35 25c55-8 102-8 143-4" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" opacity=".62"/></svg></span>
+            <span class="hero-row hero-row--accent"><span class="hero-char">我</span><span class="hero-char">猜</span><span class="hero-star" aria-hidden="true"><svg class="icon"><use href="#i-spark"/></svg></span></span>
+          </h1>
+          <div class="hero-seal" aria-hidden="true">
+            <svg viewBox="0 0 120 120" class="hero-seal__ring">
+              <defs><path id="sealCircle" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+              <text><textPath href="#sealCircle" startOffset="2%">HAPPY NEW YEAR · 2027 · 高一元旦 · </textPath></text>
+            </svg>
+            <span class="hero-seal__year">2027</span>
+            <span class="hero-seal__txt">元旦快乐</span>
+            <span class="hero-seal__spark"><svg class="icon"><use href="#i-spark"/></svg></span>
+          </div>
+        </div>
+
+        <p class="hero-sub">新岁开场，心有灵犀。<br>把新年的第一声笑，猜进 <em>2027</em>。</p>
+
+        <div class="hero-facts" aria-label="游戏信息">
+          <div class="fact"><b>02</b><span>种模式</span></div>
+          <i class="fact-sep" aria-hidden="true"></i>
+          <div class="fact"><b>52</b><span>道趣题</span></div>
+          <i class="fact-sep" aria-hidden="true"></i>
+          <div class="fact"><b>∞</b><span>份默契</span></div>
+        </div>
+
+        <div class="hero-cue">
+          <span class="cue-icon" aria-hidden="true"><svg class="icon"><use href="#i-arrow-down"/></svg></span>
+          <span>选一个模式，马上开场</span>
+          <span class="cue-rule" aria-hidden="true"></span>
+        </div>
+      </section>
+
+      <section class="ticket-wrap" aria-label="选择游戏模式">
+        <div class="ticket-shadow" aria-hidden="true"></div>
+        <article class="ticket">
+          <header class="ticket-head">
+            <div class="ticket-title-group">
+              <span class="ticket-kicker">NEW YEAR GAME PASS</span>
+              <h2 class="ticket-title">元旦游戏入场券</h2>
+            </div>
+            <div class="ticket-serial">
+              <span>NO.</span>
+              <b>2027-0101</b>
+            </div>
+          </header>
+          <div class="ticket-perf" aria-hidden="true">
+            <span class="perf-line"></span>
+            <span class="perf-label"><svg class="icon icon--sm"><use href="#i-spark"/></svg> 请选择一种玩法</span>
+            <span class="perf-line"></span>
+          </div>
+
+          <div class="ticket-body">
+            <button class="mode-card mode-card--special" type="button" data-mode="chem" aria-label="特别篇：竞猜化合物，20道题，高一上化学，开始挑战">
+              <span class="mode-no" aria-hidden="true">01</span>
+              <span class="mode-copy">
+                <span class="mode-kicker"><span class="kicker-dot"></span>特别篇 <i>/</i> SPECIAL</span>
+                <span class="mode-title">竞猜化合物</span>
+                <span class="mode-desc">屏幕只给化合物名称，颜色、性质、用途全靠你描述。</span>
+                <span class="mode-meta">
+                  <span class="meta-strong">20 道题</span><i></i><span>高一上化学</span><i></i><span>钠 · 氯 · 铁 · 铝</span>
+                </span>
+              </span>
+              <span class="mode-side" aria-hidden="true">
+                <svg class="mode-art mode-art--flask" viewBox="0 0 132 132">
+                  <circle cx="67" cy="66" r="54" fill="#F5BE45" stroke="#321A12" stroke-width="3"/>
+                  <circle cx="67" cy="66" r="45" fill="none" stroke="#FFE6A6" stroke-width="2" stroke-dasharray="3 7"/>
+                  <path d="M53 34h26M58 34v24L39 91c-2.4 4.2.6 9.4 5.5 9.4h42c4.9 0 7.9-5.2 5.5-9.4L74 58V34" fill="#FFF6E5" stroke="#321A12" stroke-width="4.2" stroke-linejoin="round"/>
+                  <path d="M47 79c8-5 12 4 20 0s12-4 19 1l9 16c1 3-1 6-5 6H44c-4 0-6-3-5-6l8-17Z" fill="#CF3029"/>
+                  <path d="M50 86c8-4 13 4 20 0s10-3 15 0" fill="none" stroke="#FFD96C" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="58" cy="70" r="4.5" fill="#F5BE45" stroke="#321A12" stroke-width="3"/>
+                  <circle cx="68" cy="63" r="3" fill="#FFD96C" stroke="#321A12" stroke-width="2.5"/>
+                  <circle cx="78" cy="74" r="4" fill="#F5BE45" stroke="#321A12" stroke-width="3"/>
+                  <path d="M36 50h-9M43 40l-6-7M98 47l7-7M104 60h10" fill="none" stroke="#FFF6E5" stroke-width="3.5" stroke-linecap="round"/>
+                  <path d="M26 88c3-2 7-2 10 0M100 97c3-2 7-2 10 0" fill="none" stroke="#FFD96C" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+                <span class="mode-go"><span>开始挑战</span><svg class="icon"><use href="#i-arrow"/></svg></span>
+              </span>
+            </button>
+
+            <button class="mode-card mode-card--regular" type="button" data-mode="regular" aria-label="常规篇：常规模式，32道题，看图猜词，开始出题">
+              <span class="mode-no" aria-hidden="true">02</span>
+              <span class="mode-copy">
+                <span class="mode-kicker"><span class="kicker-dot"></span>常规篇 <i>/</i> CLASSIC</span>
+                <span class="mode-title">常规模式</span>
+                <span class="mode-desc">一张图，一个词。考验你和台上同学的默契。</span>
+                <span class="mode-meta">
+                  <span class="meta-strong">32 道题</span><i></i><span>新年 · 校园 · 美食 · 生活</span>
+                </span>
+              </span>
+              <span class="mode-side" aria-hidden="true">
+                <svg class="mode-art mode-art--chat" viewBox="0 0 132 132">
+                  <circle cx="67" cy="66" r="54" fill="#FFF6E5" stroke="#321A12" stroke-width="3"/>
+                  <circle cx="67" cy="66" r="45" fill="none" stroke="#E9B740" stroke-width="2" stroke-dasharray="3 7"/>
+                  <path d="M29 43h43a9 9 0 0 1 9 9v16a9 9 0 0 1-9 9H53l-13 11V77h-11a9 9 0 0 1-9-9V52a9 9 0 0 1 9-9Z" fill="#CF3029" stroke="#321A12" stroke-width="4.2" stroke-linejoin="round"/>
+                  <path d="M63 61h30a9 9 0 0 1 9 9v12a9 9 0 0 1-9 9h-6v9l-10-9H63a9 9 0 0 1-9-9V70a9 9 0 0 1 9-9Z" fill="#FFD96C" stroke="#321A12" stroke-width="4.2" stroke-linejoin="round"/>
+                  <circle cx="44" cy="59" r="3" fill="#FFF6E5"/><circle cx="57" cy="59" r="3" fill="#FFF6E5"/><circle cx="70" cy="59" r="3" fill="#FFF6E5"/>
+                  <path d="M69 77h15M69 84h9" stroke="#321A12" stroke-width="3.2" stroke-linecap="round"/>
+                  <path d="M94 25c.5 4.1 2 5.7 6 6.2-4 .5-5.5 2.1-6 6.2-.5-4.1-2-5.7-6-6.2 4-.5 5.5-2.1 6-6.2Z" fill="#F5BE45" stroke="#321A12" stroke-width="2.5" stroke-linejoin="round"/>
+                  <path d="M30 93c.4 3.2 1.5 4.3 4.7 4.7-3.2.4-4.3 1.5-4.7 4.7-.4-3.2-1.5-4.3-4.7-4.7 3.2-.4 4.3-1.5 4.7-4.7Z" fill="#FFF6E5"/>
+                </svg>
+                <span class="mode-go"><span>开始出题</span><svg class="icon"><use href="#i-arrow"/></svg></span>
+              </span>
+            </button>
+          </div>
+
+          <footer class="ticket-foot">
+            <span class="ticket-tip"><i class="live-dot" aria-hidden="true"></i>建议全屏投影 · 适合教室大屏</span>
+            <span class="ticket-slogan">新岁有「化」说，快乐猜出来</span>
+          </footer>
+        </article>
+        <div class="ticket-badge" aria-hidden="true">
+          <span>2027</span>
+          <b>开场大吉</b>
+        </div>
+      </section>
+    </main>
+
+    <footer class="home-footer">
+      <span class="footer-pill"><span class="footer-dot"></span> 台下描述 <i>→</i> 台上抢答</span>
+      <span class="footer-center">2027 · 高一元旦联欢特别企划</span>
+      <span class="footer-right">HAPPY NEW YEAR <svg class="icon icon--sm"><use href="#i-spark"/></svg></span>
+    </footer>
+  </section>
+
+  <!-- ============ 游戏页 ============ -->
+  <section class="screen screen--game" id="screen-game" data-screen="game" aria-labelledby="game-card" hidden>
+    <div class="game-scene" aria-hidden="true">
+      <div class="game-grid"></div>
+      <div class="game-arc game-arc--left"></div>
+      <div class="game-arc game-arc--right"></div>
+      <span class="float-star float-star--g1"><svg class="icon"><use href="#i-spark"/></svg></span>
+      <span class="float-star float-star--g2"><svg class="icon"><use href="#i-spark"/></svg></span>
+      <span class="confetti-bit confetti-bit--g1"></span>
+      <span class="confetti-bit confetti-bit--g2"></span>
+      <span class="confetti-bit confetti-bit--g3"></span>
+    </div>
+
+    <header class="topbar topbar--game">
+      <div class="brand brand--game">
+        <span class="brand-seal" aria-hidden="true">猜</span>
+        <span class="brand-name">你说我猜</span>
+        <span class="brand-year">2027</span>
+      </div>
+      <div class="mode-pill" id="mode-pill">
+        <span class="mode-pill__dot"></span>
+        <span class="mode-pill__label">常规模式</span>
+        <span class="mode-pill__divider"></span>
+        <span class="mode-pill__sub">心有灵犀</span>
+      </div>
+      <div class="game-stats">
+        <div class="score-chip" id="score-chip" aria-live="polite">
+          <svg class="icon"><use href="#i-star"/></svg>
+          <span>答对</span><b id="score-value">00</b>
+        </div>
+        <div class="top-actions top-actions--game">
+          <button class="icon-btn icon-btn--light" type="button" data-action="sound" aria-label="关闭音效" aria-pressed="true" title="音效开关 (M)">
+            <svg class="icon icon--sound-on"><use href="#i-volume"/></svg><svg class="icon icon--sound-off"><use href="#i-volume-off"/></svg>
+          </button>
+          <button class="icon-btn icon-btn--light" type="button" data-action="fullscreen" aria-label="进入全屏" title="全屏 (F)">
+            <svg class="icon icon--full-on"><use href="#i-expand"/></svg><svg class="icon icon--full-off"><use href="#i-shrink"/></svg>
+          </button>
+          <button class="icon-btn icon-btn--light" type="button" data-action="help" aria-label="玩法说明" title="玩法说明">
+            <svg class="icon"><use href="#i-help"/></svg>
+          </button>
+          <button class="icon-btn icon-btn--light icon-btn--menu" type="button" data-action="menu" aria-label="打开菜单" title="菜单 (Esc)">
+            <svg class="icon"><use href="#i-menu"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="game-card" id="game-card" aria-live="polite">
+      <div class="game-card__edge" aria-hidden="true"><span>2027</span><i></i><span>NEW YEAR EDITION</span><i></i><span>高一 · 元旦联欢</span></div>
+      <div class="card-head">
+        <div class="card-head__left">
+          <span class="card-kicker" id="card-kicker"><span class="card-kicker__dot"></span>看图说话 · 心有灵犀</span>
+          <span class="card-head__rule" id="card-head-rule">看图描述，不能说出题面里的字或谐音</span>
+        </div>
+        <div class="card-head__right">
+          <span class="progress-text" id="progress-text">第 <b>01</b> / 32 题</span>
+          <span class="progress-track" aria-hidden="true"><span class="progress-fill" id="progress-fill"></span></span>
+        </div>
+      </div>
+      <div class="card-main" id="card-main"></div>
+      <footer class="card-foot">
+        <div class="card-foot__left">
+          <span class="foot-hint" id="foot-hint">
+            <span class="foot-hint__icon" aria-hidden="true"><svg class="icon"><use href="#i-chat"/></svg></span>
+            <span id="foot-hint-text">只能描述，不能说出题面里的字或谐音</span>
+          </span>
+          <span class="shortcut-hint" aria-hidden="true"><kbd>←</kbd> 上一题 <span>·</span> <kbd>→</kbd> 下一题</span>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn--round btn--ghost" type="button" id="btn-prev" aria-label="上一题" title="上一题 (←)">
+            <svg class="icon"><use href="#i-arrow-left"/></svg>
+          </button>
+          <button class="btn btn--correct" type="button" id="btn-correct" title="答对，加 1 分并进入下一题 (C)">
+            <svg class="icon"><use href="#i-check"/></svg><span id="btn-correct-label">答对 +1</span>
+          </button>
+          <button class="btn btn--primary" type="button" id="btn-primary" title="下一题 (→ / 空格)">
+            <span id="btn-primary-label">下一题</span>
+            <span class="btn__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
+          </button>
+        </div>
+      </footer>
+    </main>
+  </section>
+
+  <!-- ============ 结算页 ============ -->
+  <section class="screen screen--finish" id="screen-finish" data-screen="finish" aria-labelledby="finish-title" hidden>
+    <div class="finish-scene" aria-hidden="true">
+      <div class="finish-glow"></div>
+      <div class="finish-sun"></div>
+      <div class="home-grid"></div>
+      <span class="float-star float-star--f1"><svg class="icon"><use href="#i-spark"/></svg></span>
+      <span class="float-star float-star--f2"><svg class="icon"><use href="#i-spark"/></svg></span>
+      <span class="float-star float-star--f3"><svg class="icon"><use href="#i-spark"/></svg></span>
+      <span class="confetti-bit confetti-bit--f1"></span>
+      <span class="confetti-bit confetti-bit--f2"></span>
+      <span class="confetti-bit confetti-bit--f3"></span>
+      <span class="confetti-bit confetti-bit--f4"></span>
+      <div class="finish-vertical">THE END · HAPPY NEW YEAR · 2027</div>
+    </div>
+    <header class="topbar topbar--finish">
+      <div class="brand brand--home">
+        <span class="brand-seal" aria-hidden="true">猜</span>
+        <span class="brand-name">你说我猜</span>
+        <span class="brand-year">2027</span>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn icon-btn--light" type="button" data-action="sound" aria-label="关闭音效" aria-pressed="true" title="音效开关 (M)">
+          <svg class="icon icon--sound-on"><use href="#i-volume"/></svg><svg class="icon icon--sound-off"><use href="#i-volume-off"/></svg>
+        </button>
+        <button class="icon-btn icon-btn--light" type="button" data-action="fullscreen" aria-label="进入全屏" title="全屏 (F)">
+          <svg class="icon icon--full-on"><use href="#i-expand"/></svg><svg class="icon icon--full-off"><use href="#i-shrink"/></svg>
+        </button>
+      </div>
+    </header>
+    <main class="finish-main">
+      <section class="finish-copy">
+        <div class="hero-eyebrow"><span class="eyebrow-bar"></span><span>THE FINALE · 2027 元旦特别企划</span></div>
+        <span class="finish-script" aria-hidden="true">新年快乐</span>
+        <h1 class="finish-title" id="finish-title">心有灵犀，<br><span>一猜就中！</span></h1>
+        <p class="finish-desc" id="finish-desc">这波默契，建议直接组队参加下一场。</p>
+        <div class="finish-actions">
+          <button class="btn btn--primary btn--lg" type="button" id="btn-again">
+            <svg class="icon"><use href="#i-restart"/></svg><span>再来一局</span><span class="btn__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
+          </button>
+          <button class="btn btn--outline-light btn--lg" type="button" id="btn-switch">
+            <svg class="icon"><use href="#i-chat"/></svg><span>换个模式</span>
+          </button>
+          <button class="btn btn--text-light" type="button" id="btn-home">
+            <svg class="icon"><use href="#i-home"/></svg><span>回到首页</span>
+          </button>
+        </div>
+      </section>
+      <section class="finish-card" aria-label="本场战绩">
+        <div class="finish-card__top">
+          <span class="ticket-kicker">SCOREBOARD / 本场战绩</span>
+          <span class="finish-mode-tag" id="finish-mode-tag">常规模式 · 心有灵犀</span>
+        </div>
+        <div class="finish-score-zone">
+          <span class="finish-score-label">本场猜对</span>
+          <div class="finish-score"><strong id="finish-correct">00</strong><span class="finish-total">/ <b id="finish-total">32</b> 题</span></div>
+          <div class="finish-ratio-bar" aria-hidden="true"><span id="finish-ratio-fill"></span></div>
+          <div class="finish-score-meta">
+            <span>默契值</span><b id="finish-rate">0%</b>
+            <i></i>
+            <span id="finish-skipped">跳过 0 题</span>
+          </div>
+        </div>
+        <div class="finish-stamp" aria-hidden="true">
+          <span>2027</span>
+          <b>新岁开场</b>
+          <svg class="icon"><use href="#i-spark"/></svg>
+        </div>
+        <div class="finish-card__bottom">
+          <span><i class="live-dot"></i> 新岁有「化」说，快乐猜出来</span>
+          <span class="finish-card__serial">NO. 2027-0101</span>
+        </div>
+      </section>
+    </main>
+    <footer class="home-footer home-footer--finish">
+      <span class="footer-pill"><span class="footer-dot"></span> 2027，愿你把每一份默契都猜中</span>
+      <span class="footer-center">高一 · 元旦联欢特别企划</span>
+      <span class="footer-right">HAPPY NEW YEAR <svg class="icon icon--sm"><use href="#i-spark"/></svg></span>
+    </footer>
+  </section>
+</div>
+
+<!-- ============ 玩法说明 ============ -->
+<dialog class="modal modal--help" id="help-dialog" aria-labelledby="help-title">
+  <div class="modal__scroll">
+    <header class="modal__head">
+      <div>
+        <span class="modal__kicker">HOW TO PLAY / 玩法说明</span>
+        <h2 class="modal__title" id="help-title">两种玩法，一样热闹。</h2>
+      </div>
+      <button class="icon-btn icon-btn--dark modal__close" type="button" data-close-dialog="help-dialog" aria-label="关闭玩法说明" title="关闭 (Esc)">
+        <svg class="icon"><use href="#i-close"/></svg>
+      </button>
+    </header>
+    <div class="help-grid">
+      <article class="help-card help-card--regular">
+        <div class="help-card__head">
+          <span class="help-card__icon"><svg class="icon"><use href="#i-chat"/></svg></span>
+          <div><span class="help-card__no">01 / CLASSIC</span><h3>常规模式 · 心有灵犀</h3></div>
+        </div>
+        <ol class="help-steps">
+          <li><b>台上同学背对屏幕</b>，台下同学看图来描述。</li>
+          <li>可以描述形状、用途和场景，<strong>不能说出题面里的字或谐音</strong>。</li>
+          <li>猜对点「答对 +1」；跳过或换题点「下一题」。右下角随时切题。</li>
+        </ol>
+        <div class="help-tip"><span>小提示</span> 32 道题混编了新年、校园、美食与生活好物，先热身再上强度。</div>
+      </article>
+      <article class="help-card help-card--chem">
+        <div class="help-card__head">
+          <span class="help-card__icon"><svg class="icon"><use href="#i-flask"/></svg></span>
+          <div><span class="help-card__no">02 / SPECIAL</span><h3>特别篇 · 竞猜化合物</h3></div>
+        </div>
+        <ol class="help-steps">
+          <li>台上同学背对屏幕，台下同学看着化合物名称来描述。</li>
+          <li>可以描述颜色、状态、反应和用途，<strong>不能直接说出名称或化学式</strong>。</li>
+          <li>猜对点「答对 +1」；跳过或换题点「下一题」。共 20 题，按难度递进。</li>
+        </ol>
+        <div class="help-tip help-tip--yellow"><span>范围</span> 高一上常见化合物：钠、氯、铁、铝及其化合物，共 20 题。</div>
+      </article>
+    </div>
+    <div class="help-shortcuts">
+      <span class="shortcut-title"><svg class="icon icon--sm"><use href="#i-spark"/></svg> 快捷键</span>
+      <span><kbd>←</kbd> 上一题</span>
+      <span><kbd>→</kbd> / <kbd>空格</kbd> 下一题</span>
+      <span><kbd>C</kbd> 答对 +1</span>
+      <span><kbd>F</kbd> 全屏</span>
+      <span><kbd>M</kbd> 音效</span>
+      <span><kbd>Esc</kbd> 菜单</span>
+    </div>
+    <footer class="modal__foot">
+      <span class="modal__note">记得把屏幕留在台下这一侧，台上同学背对屏幕哦。</span>
+      <button class="btn btn--primary" type="button" data-close-dialog="help-dialog"><span>知道啦，开始玩</span><span class="btn__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span></button>
+    </footer>
+  </div>
+</dialog>
+
+<!-- ============ 暂停菜单 ============ -->
+<dialog class="modal modal--menu" id="menu-dialog" aria-labelledby="menu-title">
+  <div class="menu__panel">
+    <header class="menu__head">
+      <div>
+        <span class="modal__kicker">TAKE A BREATH / 暂停一下</span>
+        <h2 class="modal__title" id="menu-title">先歇一会儿？</h2>
+      </div>
+      <button class="icon-btn icon-btn--dark modal__close" type="button" data-close-dialog="menu-dialog" aria-label="继续游戏" title="继续游戏 (Esc)">
+        <svg class="icon"><use href="#i-close"/></svg>
+      </button>
+    </header>
+    <p class="menu__status" id="menu-status">常规模式 · 第 01 / 32 题</p>
+    <div class="menu__progress" aria-hidden="true"><span id="menu-progress-fill"></span></div>
+    <div class="menu__actions">
+      <button class="btn btn--primary btn--block" type="button" data-close-dialog="menu-dialog"><span>继续游戏</span><span class="btn__arrow" aria-hidden="true"><svg class="icon"><use href="#i-play"/></svg></span></button>
+      <button class="btn btn--soft btn--block" type="button" data-action="menu-help"><svg class="icon"><use href="#i-help"/></svg><span>再看一遍玩法</span></button>
+      <button class="btn btn--soft btn--block" type="button" id="btn-restart"><svg class="icon"><use href="#i-restart"/></svg><span>重新开始本场</span></button>
+      <button class="btn btn--danger-ghost btn--block" type="button" id="btn-exit"><svg class="icon"><use href="#i-home"/></svg><span>返回首页</span></button>
+    </div>
+    <p class="menu__note">重新开始或返回首页，会清空本场得分与进度。</p>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><div class="noscript">这个游戏需要启用 JavaScript 才能开始，请换一个浏览器或开启 JavaScript 后再试。</div></noscript>
+
+<script>
+/*__DATA__*/
+/*__APP__*/
+</script>
+</body>
+</html>
